@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kira Duit Kedai Kek</title>
+<style>
+  :root{
+    --cream:#FFF8F0;
+    --pink-bg:#FDF0F3;
+    --rose:#E8879C;
+    --rose-dark:#C4607A;
+    --plum:#4A2B36;
+    --gold:#D4A574;
+    --mint-in:#7FB69E;
+    --mint-in-bg:#EAF5F0;
+    --coral-out:#E08A7D;
+    --coral-out-bg:#FBEEEB;
+    --line:#F0DCE1;
+    --white:#FFFFFF;
+    --shadow: 0 4px 20px rgba(196,96,122,0.10);
+    --chart-in:#4A7FC9;
+    --chart-in-bg:#EAF1FB;
+    --chart-out:#D64550;
+    --chart-out-bg:#FCEBEC;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--pink-bg);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(232,135,156,0.08) 0, transparent 40%),
+      radial-gradient(circle at 92% 88%, rgba(212,165,116,0.10) 0, transparent 40%);
+    font-family:'Segoe UI', Tahoma, system-ui, sans-serif;
+    color:var(--plum);
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+ 
+  /* HEADER + RIBBON SIGNATURE */
+  header{
+    padding:36px 0 0;
+    text-align:center;
+    position:relative;
+  }
+  .flower{
+    font-size:26px;
+    display:inline-block;
+    margin-bottom:6px;
+    filter: drop-shadow(0 2px 4px rgba(196,96,122,0.2));
+  }
+  h1{
+    font-family:Georgia, 'Times New Roman', serif;
+    font-weight:700;
+    font-size:2.1rem;
+    margin:0 0 4px;
+    color:var(--rose-dark);
+  }
+  .biz-title-input{
+    border:none; background:transparent; text-align:center; width:100%;
+    font-family:Georgia, 'Times New Roman', serif; font-weight:700; font-size:2.1rem;
+    color:var(--rose-dark); padding:2px; border-bottom:1px dashed transparent;
+  }
+  .biz-title-input:focus{outline:none; border-bottom:1px dashed var(--rose);}
+  .biz-name-input{
+    border:none;background:transparent;text-align:center;
+    font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-weight:500;
+    font-size:1.05rem; color:var(--plum); width:100%; padding:2px;
+    border-bottom:1px dashed transparent;
+  }
+  .biz-name-input:focus{outline:none; border-bottom:1px dashed var(--rose);}
+  .ribbon{
+    margin:18px auto 30px;
+    max-width:760px;
+    height:14px;
+    position:relative;
+    background: repeating-linear-gradient(135deg, var(--rose) 0 16px, var(--gold) 16px 32px);
+    clip-path: polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);
+    opacity:0.85;
+  }
+ 
+  /* SUMMARY CARDS - scalloped like cake edge */
+  .summary{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .card{
+    background:var(--white);
+    border-radius:16px;
+    padding:18px 14px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    position:relative;
+    border:1px solid var(--line);
+  }
+  .card::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-6px; height:12px;
+    background-image: radial-gradient(circle at 8px 0, transparent 7px, var(--pink-bg) 7.5px);
+    background-size:16px 12px;
+    background-repeat:repeat-x;
+  }
+  .card .label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:#9c7d87; font-weight:600;}
+  .card .amount{font-family:Georgia, 'Times New Roman', serif; font-size:1.35rem; font-weight:700; margin-top:6px;}
+  .card.in .amount{color:var(--mint-in);}
+  .card.out .amount{color:var(--coral-out);}
+  .card.balance .amount{color:var(--rose-dark);}
+  .card.balance{background:linear-gradient(145deg, var(--white), #FFF3F6);}
+ 
+  @media (max-width:560px){
+    .summary{grid-template-columns:1fr; }
+  }
+ 
+  /* FORM */
+  .panel{
+    background:var(--white);
+    border-radius:20px;
+    padding:22px;
+    box-shadow:var(--shadow);
+    margin-bottom:24px;
+    border:1px solid var(--line);
+  }
+  .panel h2{
+    font-family:Georgia, 'Times New Roman', serif;
+    font-size:1.15rem;
+    margin:0 0 16px;
+    color:var(--rose-dark);
+    display:flex; align-items:center; gap:8px;
+  }
+  .toggle-type{
+    display:flex; gap:8px; margin-bottom:14px;
+  }
+  .toggle-type button{
+    flex:1; padding:10px; border-radius:12px; border:1.5px solid var(--line);
+    background:var(--cream); font-family:'Segoe UI', Tahoma, system-ui, sans-serif; font-weight:600; font-size:0.92rem;
+    cursor:pointer; transition:all .15s; color:#a68b93;
+  }
+  .toggle-type button.active-in{background:var(--mint-in-bg); border-color:var(--mint-in); color:#3f7a63;}
+  .toggle-type button.active-out{background:var(--coral-out-bg); border-color:var(--coral-out); color:#a04a3a;}
+ 
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .form-grid .full{grid-column:1/-1;}
+  label{font-size:0.78rem; font-weight:600; color:#a68b93; display:block; margin-bottom:5px;}
+  input, select, textarea{
+    width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--line);
+    font-family:'Segoe UI', Tahoma, system-ui, sans-serif; font-size:0.95rem; color:var(--plum); background:var(--cream);
+  }
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--rose);}
+  .btn-add{
+    margin-top:16px; width:100%; padding:13px; border:none; border-radius:12px;
+    background:var(--rose-dark); color:white; font-family:'Segoe UI', Tahoma, system-ui, sans-serif; font-weight:700;
+    font-size:1rem; cursor:pointer; transition:background .15s;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn-add:hover{background:#a94f66;}
+ 
+  /* HISTORY */
+  .history-header{
+    display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;
+  }
+  .history-header h2{
+    font-family:Georgia, 'Times New Roman', serif; font-size:1.15rem; color:var(--rose-dark); margin:0;
+  }
+  .filter-month{padding:8px 12px; border-radius:10px; border:1.5px solid var(--line); font-family:'Segoe UI', Tahoma, system-ui, sans-serif; background:var(--white);}
+ 
+  .txn{
+    background:var(--white); border-radius:14px; padding:14px 16px; margin-bottom:10px;
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    box-shadow:0 2px 10px rgba(196,96,122,0.06); border:1px solid var(--line);
+  }
+  .txn-left{display:flex; align-items:center; gap:12px; min-width:0;}
+  .txn-icon{
+    width:38px; height:38px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  }
+  .txn-icon.in{background:var(--mint-in-bg);}
+  .txn-icon.out{background:var(--coral-out-bg);}
+  .txn-info{min-width:0;}
+  .txn-cat{font-weight:700; font-size:0.92rem;}
+  .txn-desc{font-size:0.8rem; color:#a68b93; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .txn-date{font-size:0.72rem; color:#c4a8b0; margin-top:2px;}
+  .txn-right{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  .txn-amount{font-family:Georgia, 'Times New Roman', serif; font-weight:700; font-size:1rem;}
+  .txn-amount.in{color:var(--mint-in);}
+  .txn-amount.out{color:var(--coral-out);}
+  .btn-del{
+    background:none; border:none; color:#d3b3ba; cursor:pointer; font-size:1.1rem; padding:4px;
+    transition:color .15s;
+  }
+  .btn-del:hover{color:var(--coral-out);}
+ 
+  .empty{
+    text-align:center; padding:40px 20px; color:#c4a8b0;
+  }
+  .empty .flower{font-size:2rem; display:block; margin-bottom:10px;}
+ 
+  /* CHART */
+  .chart-wrap{
+    display:flex; align-items:center; gap:28px; flex-wrap:wrap; justify-content:center;
+  }
+  .chart-svg{flex-shrink:0;}
+  .chart-legend{display:flex; flex-direction:column; gap:12px;}
+  .legend-item{display:flex; align-items:center; gap:10px; font-size:0.92rem; font-weight:600;}
+  .legend-dot{width:14px; height:14px; border-radius:50%; flex-shrink:0;}
+  .legend-dot.in{background:var(--chart-in);}
+  .legend-dot.out{background:var(--chart-out);}
+  .legend-amount{font-family:Georgia, 'Times New Roman', serif; font-size:1rem;}
+  .legend-amount.in{color:var(--chart-in);}
+  .legend-amount.out{color:var(--chart-out);}
+  .legend-pct{color:#a68b93; font-size:0.8rem; font-weight:500;}
+  .chart-empty{text-align:center; color:#c4a8b0; padding:20px;}
+ 
+  .footer-note{
+    text-align:center; font-size:0.75rem; color:#c4a8b0; margin-top:30px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="flower">🌸🎀🌸</span>
+    <input class="biz-title-input" id="bizTitle" placeholder="MAR" maxlength="20" value="MAR">
+    <input class="biz-name-input" id="bizName" placeholder="Nama kedai kek anda..." maxlength="40" value="KEK &amp; DESSERT">
+  </header>
+  <div class="ribbon"></div>
+ 
+  <div class="summary">
+    <div class="card in">
+      <div class="label">Duit Masuk</div>
+      <div class="amount" id="totalIn">RM 0.00</div>
+    </div>
+    <div class="card out">
+      <div class="label">Duit Keluar</div>
+      <div class="amount" id="totalOut">RM 0.00</div>
+    </div>
+    <div class="card balance">
+      <div class="label">Baki Semasa</div>
+      <div class="amount" id="totalBalance">RM 0.00</div>
+    </div>
+  </div>
+ 
+  <div class="panel">
+    <h2>📊 Nisbah Masuk vs Keluar</h2>
+    <div id="chartArea"></div>
+  </div>
+ 
+  <div class="panel">
+    <h2>🎂 Tambah Transaksi</h2>
+    <div class="toggle-type">
+      <button id="btnTypeIn" type="button">💰 Duit Masuk</button>
+      <button id="btnTypeOut" type="button">📤 Duit Keluar</button>
+    </div>
+    <div class="form-grid">
+      <div>
+        <label>Jumlah (RM)</label>
+        <input type="number" id="fAmount" placeholder="0.00" step="0.01" min="0">
+      </div>
+      <div>
+        <label>Tarikh</label>
+        <input type="date" id="fDate">
+      </div>
+      <div class="full">
+        <label>Kategori</label>
+        <select id="fCategory"></select>
+      </div>
+      <div class="full">
+        <label>Catatan (pilihan)</label>
+        <input type="text" id="fDesc" placeholder="cth: Kek red velvet 1kg">
+      </div>
+    </div>
+    <button class="btn-add" id="btnAdd">🎀 Simpan Transaksi</button>
+  </div>
+ 
+  <div class="panel">
+    <div class="history-header">
+      <h2>📖 Sejarah Transaksi</h2>
+      <select class="filter-month" id="filterMonth"></select>
+    </div>
+    <div id="txnList"></div>
+  </div>
+ 
+  <div class="footer-note">Data disimpan terus dalam peranti/akaun anda 🌷</div>
+</div>
+ 
+<script>
+let currentType = 'in';
+let transactions = [];
+ 
+// Storage: guna localStorage biasa (storan dalam browser peranti ni sahaja).
+// Tiada panggilan API/internet — semua data kekal dalam peranti/browser awak.
+const storage = {
+  async get(key){
+    const val = localStorage.getItem(key);
+    return val !== null ? {key, value: val} : null;
+  },
+  async set(key, value){
+    localStorage.setItem(key, value);
+    return {key, value};
+  }
+};
+ 
+const CATEGORIES = {
+  in: ['Jualan Kek', 'Jualan Kuih/Cupcake', 'Tempahan Custom', 'Kelas/Workshop', 'Lain-lain Masuk'],
+  out: ['Bahan Mentah', 'Pembungkusan/Box', 'Sewa/Utiliti', 'Peralatan', 'Penghantaran', 'Iklan/Promosi', 'Lain-lain Keluar']
+};
+ 
+function fmt(n){
+  return 'RM ' + (Math.round(n*100)/100).toLocaleString('ms-MY', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+ 
+function todayStr(){
+  return new Date().toISOString().split('T')[0];
+}
+ 
+const DESC_EXAMPLES = {
+  in: [
+    'cth: Kek red velvet 1kg',
+    'cth: Cupcake 12 biji - tempahan',
+    'cth: Kek harijadi 2 tingkat',
+    'cth: Jualan online Shopee',
+    'cth: Kek coklat lava - pickup'
+  ],
+  out: [
+    'cth: Tepung & gula - Giant',
+    'cth: Box kek 10 keping',
+    'cth: Bayar bil elektrik',
+    'cth: Servis oven',
+    'cth: Sewa premis bulanan'
+  ]
+};
+ 
+function randomPlaceholder(type){
+  const list = DESC_EXAMPLES[type];
+  return list[Math.floor(Math.random() * list.length)];
+}
+ 
+function setType(type){
+  currentType = type;
+  document.getElementById('btnTypeIn').className = type==='in' ? 'active-in' : '';
+  document.getElementById('btnTypeOut').className = type==='out' ? 'active-out' : '';
+  const sel = document.getElementById('fCategory');
+  sel.innerHTML = '';
+  CATEGORIES[type].forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    sel.appendChild(opt);
+  });
+  document.getElementById('fDesc').placeholder = randomPlaceholder(type);
+}
+ 
+async function loadData(){
+  try{
+    const bizRes = await storage.get('cake-biz-name');
+    if(bizRes) document.getElementById('bizName').value = bizRes.value;
+  }catch(e){}
+  try{
+    const titleRes = await storage.get('cake-biz-title');
+    if(titleRes) document.getElementById('bizTitle').value = titleRes.value;
+  }catch(e){}
+  try{
+    const res = await storage.get('cake-transactions');
+    transactions = res ? JSON.parse(res.value) : [];
+  }catch(e){
+    transactions = [];
+  }
+  render();
+}
+ 
+async function saveBizTitle(){
+  try{
+    await storage.set('cake-biz-title', document.getElementById('bizTitle').value);
+  }catch(e){}
+}
+ 
+async function saveTransactions(){
+  try{
+    await storage.set('cake-transactions', JSON.stringify(transactions));
+  }catch(e){
+    console.error('Gagal simpan data', e);
+    alert('Maaf, gagal simpan data. Sila cuba lagi.');
+  }
+}
+ 
+async function saveBizName(){
+  try{
+    await storage.set('cake-biz-name', document.getElementById('bizName').value);
+  }catch(e){}
+}
+ 
+function populateMonthFilter(){
+  const sel = document.getElementById('filterMonth');
+  const months = new Set(transactions.map(t => t.date.slice(0,7)));
+  const sorted = Array.from(months).sort().reverse();
+  const prevVal = sel.value;
+  sel.innerHTML = '<option value="all">Semua Bulan</option>';
+  sorted.forEach(m => {
+    const [y, mo] = m.split('-');
+    const label = new Date(y, mo-1, 1).toLocaleDateString('ms-MY', {month:'long', year:'numeric'});
+    const opt = document.createElement('option');
+    opt.value = m; opt.textContent = label;
+    sel.appendChild(opt);
+  });
+  if(prevVal && (prevVal === 'all' || sorted.includes(prevVal))) sel.value = prevVal;
+}
+ 
+function drawChart(totalIn, totalOut){
+  const area = document.getElementById('chartArea');
+  const total = totalIn + totalOut;
+ 
+  if(total <= 0){
+    area.innerHTML = '<div class="chart-empty">🌸 Tambah transaksi untuk lihat carta.</div>';
+    return;
+  }
+ 
+  const r = 70, cx = 90, cy = 90, stroke = 34;
+  const circumference = 2 * Math.PI * r;
+  const inFrac = totalIn / total;
+  const outFrac = totalOut / total;
+  const inLen = inFrac * circumference;
+  const outLen = outFrac * circumference;
+ 
+  const svg = `
+    <svg class="chart-svg" width="180" height="180" viewBox="0 0 180 180">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--chart-out-bg)" stroke-width="${stroke}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--chart-out)" stroke-width="${stroke}"
+        stroke-dasharray="${outLen} ${circumference - outLen}"
+        stroke-dashoffset="0"
+        transform="rotate(-90 ${cx} ${cy})"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--chart-in)" stroke-width="${stroke}"
+        stroke-dasharray="${inLen} ${circumference - inLen}"
+        stroke-dashoffset="${-outLen}"
+        transform="rotate(-90 ${cx} ${cy})"/>
+      <text x="${cx}" y="${cy-4}" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="15" fill="#4A2B36">${Math.round(inFrac*100)}%</text>
+      <text x="${cx}" y="${cy+16}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="#a68b93">masuk</text>
+    </svg>
+  `;
+ 
+  const legend = `
+    <div class="chart-legend">
+      <div class="legend-item">
+        <span class="legend-dot in"></span>
+        <div>
+          <div>Duit Masuk</div>
+          <div class="legend-amount in">${fmt(totalIn)} <span class="legend-pct">(${Math.round(inFrac*100)}%)</span></div>
+        </div>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot out"></span>
+        <div>
+          <div>Duit Keluar</div>
+          <div class="legend-amount out">${fmt(totalOut)} <span class="legend-pct">(${Math.round(outFrac*100)}%)</span></div>
+        </div>
+      </div>
+    </div>
+  `;
+ 
+  area.innerHTML = `<div class="chart-wrap">${svg}${legend}</div>`;
+}
+ 
+function render(){
+  populateMonthFilter();
+  const filterVal = document.getElementById('filterMonth').value || 'all';
+ 
+  const filtered = transactions.filter(t => filterVal === 'all' || t.date.slice(0,7) === filterVal);
+ 
+  let totalIn = 0, totalOut = 0;
+  transactions.forEach(t => {
+    if(t.type === 'in') totalIn += t.amount; else totalOut += t.amount;
+  });
+  document.getElementById('totalIn').textContent = fmt(totalIn);
+  document.getElementById('totalOut').textContent = fmt(totalOut);
+  document.getElementById('totalBalance').textContent = fmt(totalIn - totalOut);
+  drawChart(totalIn, totalOut);
+ 
+  const list = document.getElementById('txnList');
+  list.innerHTML = '';
+ 
+  if(filtered.length === 0){
+    list.innerHTML = '<div class="empty"><span class="flower">🌸</span>Belum ada transaksi lagi.<br>Tambah transaksi pertama di atas!</div>';
+    return;
+  }
+ 
+  const sorted = [...filtered].sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+ 
+  sorted.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'txn';
+    const dateFmt = new Date(t.date).toLocaleDateString('ms-MY', {day:'numeric', month:'short', year:'numeric'});
+    div.innerHTML = `
+      <div class="txn-left">
+        <div class="txn-icon ${t.type}">${t.type==='in' ? '💰' : '📤'}</div>
+        <div class="txn-info">
+          <div class="txn-cat">${escapeHtml(t.category)}</div>
+          ${t.desc ? `<div class="txn-desc">${escapeHtml(t.desc)}</div>` : ''}
+          <div class="txn-date">${dateFmt}</div>
+        </div>
+      </div>
+      <div class="txn-right">
+        <div class="txn-amount ${t.type}">${t.type==='in' ? '+' : '-'} ${fmt(t.amount)}</div>
+        <button class="btn-del" data-id="${t.id}" title="Padam">✕</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+ 
+  list.querySelectorAll('.btn-del').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if(confirm('Padam transaksi ini?')){
+        transactions = transactions.filter(t => t.id !== btn.dataset.id);
+        await saveTransactions();
+        render();
+      }
+    });
+  });
+}
+ 
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+ 
+async function addTransaction(){
+  const amount = parseFloat(document.getElementById('fAmount').value);
+  const date = document.getElementById('fDate').value || todayStr();
+  const category = document.getElementById('fCategory').value;
+  const desc = document.getElementById('fDesc').value.trim();
+ 
+  if(!amount || amount <= 0){
+    alert('Sila masukkan jumlah yang sah.');
+    return;
+  }
+ 
+  transactions.push({
+    id: Date.now().toString() + Math.random().toString(36).slice(2,7),
+    type: currentType,
+    amount, date, category, desc
+  });
+ 
+  await saveTransactions();
+  document.getElementById('fAmount').value = '';
+  document.getElementById('fDesc').value = '';
+  render();
+}
+ 
+document.getElementById('btnTypeIn').addEventListener('click', () => setType('in'));
+document.getElementById('btnTypeOut').addEventListener('click', () => setType('out'));
+document.getElementById('btnAdd').addEventListener('click', addTransaction);
+document.getElementById('filterMonth').addEventListener('change', render);
+document.getElementById('bizName').addEventListener('change', saveBizName);
+document.getElementById('bizTitle').addEventListener('change', saveBizTitle);
+document.getElementById('fDate').value = todayStr();
+ 
+setType('in');
+loadData();
+</script>
+</body>
+</html>
